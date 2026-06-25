@@ -1,9 +1,11 @@
 services:
   - type: web
     name: student-grade-predictor
-    env: python
-    buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn app:app
+    runtime: python
+    plan: free
+    buildCommand: python -m pip install -r requirements.txt
+    startCommand: gunicorn --workers 1 --threads 2 --timeout 120 app:app
+    healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION
-        value: 3.11.9
+        value: 3.10.11
